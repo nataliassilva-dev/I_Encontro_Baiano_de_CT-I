@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Encontro Baiano de Ciência, Tecnologia e Inovação</title>
+  
+  <!-- Import Google Fonts of style concept -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN for direct loading in WordPress HTML block -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Setup variables & custom Theme tailoring at runtime -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            themePrimary: '#0f172a',
+            themeSecondary: '#0284c7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Style parameters for localized isolation or animations inside custom modules -->
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #0284c7;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Animation effects */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+    
+    .pulse-effect {
+      position: relative;
+    }
+    .pulse-effect::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: 4px solid var(--secondary);
+      border-radius: inherit;
+      animation: pulse-ring 2.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50/50 font-sans text-slate-700 overflow-x-hidden">
+
+  <!-- Header Navigation bar (Sticky) -->
+  <header id="nav-header" class="fixed top-0 inset-x-0 z-40 bg-white/70 backdrop-blur-xl border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Brand -->
+        <a href="#inicio" class="flex items-center gap-3 active:scale-95 transition-transform">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] flex items-center justify-center shadow-lg shadow-sky-500/10">
+            <span class="text-white font-display font-black text-lg">I</span>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-slate-900 tracking-tight block text-sm leading-none">Iº Encontro Baiano</span>
+            <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block mt-1">C&T e Inovação</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu links -->
+        <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-600">
+          <a href="#inicio" class="hover:text-slate-900 text-slate-900 transition-colors">Início</a>
+          <a href="#sobre" class="hover:text-slate-900 transition-colors">Sobre</a>
+          <a href="#programacao" class="hover:text-slate-900 transition-colors">Programação</a>
+          <a href="#palestrantes" class="hover:text-slate-900 transition-colors">Palestrantes</a>
+          <a href="#galeria" class="hover:text-slate-900 transition-colors">Galeria</a>
+          <a href="#inscricao" class="hover:text-slate-900 transition-colors font-semibold">Inscrições</a>
+          <a href="#localizacao" class="hover:text-slate-900 transition-colors">Local</a>
+        </nav>
+
+        <!-- CTA Action -->
+        <div class="flex items-center gap-3">
+          
+            <a 
+              href="https://aui.uneb.br/i-encontro" 
+              target="_blank" 
+              class="bg-[var(--secondary)] hover:bg-[var(--primary)] text-white text-[11px] font-display font-bold uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg shadow-sky-500/10 transition-all duration-300 active:scale-95 text-center"
+            >
+              Inscrever-se
+            </a>
+          
+          
+          <!-- Mobile Menu button toggle -->
+          <button onclick="toggleMobileMenu()" class="p-2 md:hidden bg-slate-100 rounded-xl hover:bg-slate-200 transition-colors text-slate-800" aria-label="Menu principal">
+            <svg id="menu-icon-bars" class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu panel dropdown -->
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 bg-white border-b border-slate-100 shadow-2xl p-5 flex flex-col gap-3.5 text-center font-medium text-slate-700 animate-in fade-in slide-in-from-top-4 duration-200">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Início</a>
+      <a href="#sobre" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Sobre</a>
+      <a href="#programacao" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Programação</a>
+      <a href="#palestrantes" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Palestrantes</a>
+      <a href="#galeria" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Galeria</a>
+      <a href="#inscricao" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Inscrições</a>
+      <a href="#localizacao" onclick="toggleMobileMenu()" class="py-2.5 px-4 rounded-xl hover:bg-slate-50 hover:text-slate-950 transition-all text-sm">Localização</a>
+    </div>
+  </header>
+
+  <!-- Hero Home Section -->
+  <section id="inicio" class="relative pt-32 pb-24 md:pt-40 md:pb-36 bg-gradient-to-b from-sky-50 via-white to-slate-50/20 overflow-hidden">
+    <!-- Ambient glowing backgrounds inspired by Doity/Fortec design -->
+    <div class="absolute top-[10%] left-[20%] w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full bg-sky-200/20 blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[250px] h-[250px] md:w-[400px] md:h-[400px] rounded-full bg-violet-100/30 blur-[80px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <!-- Edition pill badge -->
+      <span class="inline-flex items-center gap-1.5 bg-sky-500/10 text-[var(--secondary)] border border-sky-400/20 px-4 py-2 rounded-full text-xs font-display font-extrabold tracking-widest uppercase mb-6 animate-fade-in">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--secondary)] animate-pulse"></span>
+        Iº Edição Oficial • uneb
+      </span>
+
+      <!-- Title & Theme -->
+      <h1 class="font-display font-black text-slate-900 text-3xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl mx-auto leading-[1.1] mb-6">
+        I Encontro Baiano de Ciência, Tecnologia e Inovação
+      </h1>
+      <p class="text-sm sm:text-base md:text-lg text-slate-500 max-w-2xl mx-auto font-light leading-relaxed mb-10 border-l-4 border-[var(--secondary)] pl-4 sm:pl-6 text-left sm:text-center italic">
+        "Tema: Ciência, Inovação e Sociedade: Desafios e Perspectivas no Pós-Pandemia"
+      </p>
+
+      <!-- Event metadata block (Horizontal) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 max-w-3xl mx-auto mb-12">
+        <div class="bg-white border border-slate-100/60 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm hover:shadow-md transition-all duration-300 w-full sm:w-auto">
+          <div class="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-[var(--secondary)] flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          </div>
+          <div class="text-left">
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Quando</span>
+            <span class="text-xs font-semibold text-slate-800 font-display">10 a 12 de Novembro de 2021</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-100/60 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm hover:shadow-md transition-all duration-300 w-full sm:w-auto">
+          <div class="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-[var(--secondary)] flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <div class="text-left">
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Onde</span>
+            <span class="text-xs font-semibold text-slate-800 font-display truncate max-w-[200px]" title="Evento Online - Auditório Virtual SG/UNEB & YouTube">Evento Online - Auditório Virtual SG/UNEB & YouTube</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Call-To-Action buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+        
+          <a 
+            href="https://aui.uneb.br/i-encontro" 
+            target="_blank" 
+            class="pulse-effect w-full sm:w-auto bg-[var(--secondary)] hover:bg-[var(--primary)] text-white font-display font-bold py-4 px-8 rounded-2xl text-xs uppercase tracking-widest transition-all duration-300 shadow-xl shadow-sky-500/20 active:scale-95 text-center"
+          >
+            Garantir Inscrição Gratuita
+          </a>
+        
+        
+          <a 
+            href="https://aui.uneb.br/i-encontro/submissao" 
+            target="_blank" 
+            class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-display font-medium py-4 px-8 rounded-2xl text-xs uppercase tracking-widest transition-all duration-300 shadow-sm active:scale-95 text-center"
+          >
+            Submeter Projeto Proinovação
+          </a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown Section -->
+  
+  <section class="bg-slate-900 text-white py-12 relative overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-5" style="background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=400&q=80');"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div>
+          <h2 class="text-xs font-bold text-[var(--secondary)] uppercase tracking-widest font-display mb-1.5 text-center lg:text-left">Fique atento aos prazos</h2>
+          <h3 class="font-display font-black text-2xl tracking-tight text-center lg:text-left text-white leading-tight">O evento iniciará daqui a pouco!</h3>
+          <p class="text-xs text-slate-400 mt-1 font-light text-center lg:text-left">Garanta o seu certificado participando ao vivo das mesas institucionais e dos GTs.</p>
+        </div>
+        
+        <!-- Timer blocks -->
+        <div class="flex items-center gap-3 md:gap-5">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-4 min-w-[70px] md:min-w-[90px] text-center shadow-lg">
+            <span id="countdown-days" class="font-display text-2xl md:text-4xl font-extrabold text-white block">00</span>
+            <span class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Dias</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-4 min-w-[70px] md:min-w-[90px] text-center shadow-lg">
+            <span id="countdown-hours" class="font-display text-2xl md:text-4xl font-extrabold text-white block">00</span>
+            <span class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Horas</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-4 min-w-[70px] md:min-w-[90px] text-center shadow-lg">
+            <span id="countdown-minutes" class="font-display text-2xl md:text-4xl font-extrabold text-white block">00</span>
+            <span class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Minutos</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 md:p-4 min-w-[70px] md:min-w-[90px] text-center shadow-lg">
+            <span id="countdown-seconds" class="font-display text-2xl md:text-4xl font-extrabold text-[var(--secondary)] block">00</span>
+            <span class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Segundos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- About Section -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Content column -->
+        <div class="lg:col-span-7">
+          <div class="border-l-4 border-[var(--secondary)] pl-4 mb-4">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest font-display block">Apresentação Oficial</span>
+            <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl lg:text-4xl tracking-tight mt-1 leading-snug">
+              Impulsionando o Futuro da Ciência e Tecnologia na Bahia
+            </h2>
+          </div>
+          <p class="text-sm md:text-base text-slate-600 font-light leading-relaxed mb-6">
+            O I Encontro Baiano de Ciência, Tecnologia e Inovação foi promovido pela Agência de Inovação (AUI) da Universidade do Estado da Bahia (UNEB) em novembro de 2021. Realizado em formato integralmente online devido às precauções sanitárias da época, o evento teve como foco principal debater os caminhos da propriedade intelectual, o fomento à pesquisa aplicada e as estratégias de inovação aberta para impulsionar a Bahia frente aos novos desafios globais.
+          </p>
+          <p class="text-sm text-slate-500 leading-relaxed mb-8">
+            Os Encontros Baianos de Ciência, Tecnologia e Inovação da UNEB consolidam-se como catalisadores estratégicos estaduais para a criação intelectual, proteção tecnológica e geração de startups de impacto social sênior que beneficiam a sociedade baiana.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+            <div>
+              <span class="font-display font-extrabold text-2xl md:text-3xl text-slate-800 tracking-tight block">100%</span>
+              <span class="text-xs text-slate-400 leading-normal block">Apoio a projetos estaduais e interiorização da Inovação na Bahia.</span>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-2xl md:text-3xl text-slate-800 tracking-tight block">+30h</span>
+              <span class="text-xs text-slate-400 leading-normal block">De debates, oficinas e palestras com especialistas de fomento nacional.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlight Box widget -->
+        <div class="lg:col-span-5 bg-gradient-to-tr from-[var(--primary)] to-slate-900 text-white rounded-3xl p-8 relative overflow-hidden shadow-2xl">
+          <!-- Geometric background vector overlay -->
+          <div class="absolute inset-0 bg-cover bg-right-bottom opacity-10" style="background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=300&q=80');"></div>
+          
+          <span class="bg-white/10 text-sky-300 text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 inline-block mb-6">Proinovação UNEB</span>
+          <h3 class="font-display font-extrabold text-lg md:text-xl text-white mb-4 leading-snug">Metas Estratégicas do Evento</h3>
+          
+          <div class="space-y-5 relative z-10 text-xs md:text-sm">
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[var(--secondary)] flex-shrink-0">
+                <span class="font-bold text-white font-mono">01</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Cultura de Propriedade Intelectual</h4>
+                <p class="text-slate-400 text-xs mt-0.5 leading-normal">Fomentar e dar suporte técnico para o depósito de patentes, registros de marca e softwares desenvolvidos por docentes e alunos.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[var(--secondary)] flex-shrink-0">
+                <span class="font-bold text-white font-mono">02</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Transferência Tecnológica Real</h4>
+                <p class="text-slate-400 text-xs mt-0.5 leading-normal">Construir conexões reais entre NITs universitários e indústrias privadas para licenciamento comercial de ativos baianos.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-[var(--secondary)] flex-shrink-0">
+                <span class="font-bold text-white font-mono">03</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Aceleração de Spin-offs</h4>
+                <p class="text-slate-400 text-xs mt-0.5 leading-normal">Orientar discentes e pós-graduandos nas trilhas de captação de recursos públicos (FAPESB/Sebrae/Finep) para criação de empresas nascentes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Program Section -->
+  <section id="programacao" class="py-20 bg-slate-50/50 border-t border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold text-[var(--secondary)] uppercase tracking-widest font-display block mb-1.5">Agenda Oficial</span>
+        <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
+          Cronograma de Atividades
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2 font-light">Navegue pelas abas diárias para planejar sua participação integrada em nossas conferências, apresentações de GTs, mesas institucionais e pitches.</p>
+      </div>
+
+      <!-- Horizontal Tabs container -->
+      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+        
+      <button 
+        id="tab-btn-1" 
+        onclick="switchDay(1)" 
+        class="tab-btn px-6 py-3 font-display font-medium rounded-xl text-sm transition-all duration-300 bg-[var(--secondary)] text-white shadow-lg shadow-sky-500/10"
+      >
+        Dia 1 - 10/11/2021
+      </button>
+    
+      <button 
+        id="tab-btn-2" 
+        onclick="switchDay(2)" 
+        class="tab-btn px-6 py-3 font-display font-medium rounded-xl text-sm transition-all duration-300 bg-white text-slate-600 hover:bg-slate-50 border border-slate-100 hover:border-slate-200"
+      >
+        Dia 2 - 11/11/2021
+      </button>
+    
+      <button 
+        id="tab-btn-3" 
+        onclick="switchDay(3)" 
+        class="tab-btn px-6 py-3 font-display font-medium rounded-xl text-sm transition-all duration-300 bg-white text-slate-600 hover:bg-slate-50 border border-slate-100 hover:border-slate-200"
+      >
+        Dia 3 - 12/11/2021
+      </button>
+    
+      </div>
+
+      <!-- Timeline wrapper -->
+      <div class="bg-transparent border border-transparent rounded-3xl p-1 relative">
+        
+      <div 
+        id="day-content-1" 
+        class="day-content space-y-6 "
+      >
+        
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                14:00 - 14:30
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Abertura</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Canal do YouTube UNEB</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Mesa Institucional de Abertura
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Abertura oficial com a presença do Reitor da UNEB, Coordenação da Agência de Inovação (AUI), Pró-reitorias de Pesquisa e Ensino de Pós-Graduação (PPG) e representantes do Governo do Estado.</p>
+            
+            
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                14:30 - 15:45
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-violet-50 text-violet-700 border border-violet-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Conferência Magna</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Canal do YouTube UNEB</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Conferência Magna: "O Papel da Ciência e Inovação na Inclusão Social"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Reflexões sobre como a produção cinetífica das universidades baianas pode impactar de forma direta e inclusiva a economia local no pós-pandemia.</p>
+            
+            
+          <div class="mt-4 flex flex-wrap gap-3">
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?h=200&w=200&fit=crop&q=80" alt="Prof. Dr. Jailson Bittencourt de Andrade" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Prof. Dr. Jailson Bittencourt de Andrade</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="Academia Brasileira de Ciências (ABC) / UFBA">Academia Brasileira de Ciências (ABC) / UFBA</span>
+              </div>
+            
+          </div>
+        
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                16:00 - 17:30
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Mesa Redonda</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Auditório Virtual A</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Mesa Redonda: "Ecossistema de Ciência e Tecnologia na Bahia"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Análise dos principais atores do ecossistema de inovação do Estado da Bahia, incluindo as agências de fomento, incubadoras, parques tecnológicos e o ambiente universitário.</p>
+            
+            
+          <div class="mt-4 flex flex-wrap gap-3">
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?h=200&w=200&fit=crop&q=80" alt="Dra. Luiza de Oliveira" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Dra. Luiza de Oliveira</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="FAPESB (Fundação de Amparo à Pesquisa do Estado da Bahia)">FAPESB (Fundação de Amparo à Pesquisa do Estado da Bahia)</span>
+              </div>
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?h=200&w=200&fit=crop&q=80" alt="Prof.ª Msc. Clarissa Santos" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Prof.ª Msc. Clarissa Santos</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="Agência de Inovação UNEB">Agência de Inovação UNEB</span>
+              </div>
+            
+          </div>
+        
+          </div>
+        </div>
+      
+      </div>
+    
+      <div 
+        id="day-content-2" 
+        class="day-content space-y-6 hidden"
+      >
+        
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                09:00 - 12:00
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">GT / Oficina</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Salas Virtuais Simultâneas</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Sessões de Apresentação de Grupos de Trabalho (GT) - Proinovação
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Apresentação dos trabalhos e patentes desenvolvidos pelos bolsistas do Proinovação (UNEB) nas áreas de Ciências Exatas, Engenharia, Saúde e Ciências Biológicas.</p>
+            
+            
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                14:00 - 15:30
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Mesa Redonda</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Auditório Virtual A</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Mesa Temática: "Propriedade Intelectual e Redação de Patentes na Academia"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Passo a passo sobre proteção de criações acadêmicas, buscas preliminares em bases de dados de patentes e boas práticas no preenchimento de patentes junto ao INPI.</p>
+            
+            
+          <div class="mt-4 flex flex-wrap gap-3">
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?h=200&w=200&fit=crop&q=80" alt="Dr. Roberto G. Silva" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Dr. Roberto G. Silva</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="INPI - Regional Bahia">INPI - Regional Bahia</span>
+              </div>
+            
+          </div>
+        
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                16:00 - 18:00
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">GT / Oficina</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Sala ZOOM Interativa</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Mini-curso: "Design Thinking Aplicado a Projetos Científicos"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Desenvolvimento metodológico de projetos científicos com foco na resolução centrado no usuário e metodologias ágeis.</p>
+            
+            
+          <div class="mt-4 flex flex-wrap gap-3">
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?h=200&w=200&fit=crop&q=80" alt="Fabrício Carvalho" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Fabrício Carvalho</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="Sebrae Bahia">Sebrae Bahia</span>
+              </div>
+            
+          </div>
+        
+          </div>
+        </div>
+      
+      </div>
+    
+      <div 
+        id="day-content-3" 
+        class="day-content space-y-6 hidden"
+      >
+        
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                09:00 - 11:00
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Mesa Redonda</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Auditório Virtual A</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Mesa Temática: "Fomento de Projetos e Recursos para Startups Acadêmicas"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Explorando editais da FAPESB, Finep, e parcerias com o SEBRAE para acelerar o nascimento de spin-offs acadêmicas.</p>
+            
+            
+          <div class="mt-4 flex flex-wrap gap-3">
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?h=200&w=200&fit=crop&q=80" alt="Prof.ª Msc. Clarissa Santos" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Prof.ª Msc. Clarissa Santos</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="Agência de Inovação UNEB">Agência de Inovação UNEB</span>
+              </div>
+            
+              <div class="inline-flex items-center gap-2 bg-slate-50/80 border border-slate-100/60 rounded-lg px-2.5 py-1 text-xs text-slate-700">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?h=200&w=200&fit=crop&q=80" alt="Mariana Pedreira de Alencar" class="w-5 h-5 rounded-full object-cover">
+                <span class="font-medium text-slate-800">Mariana Pedreira de Alencar</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-slate-500 text-[10px] truncate max-w-[120px]" title="Soterotech BioSolutions / Startup Acelerada">Soterotech BioSolutions / Startup Acelerada</span>
+              </div>
+            
+          </div>
+        
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                11:00 - 12:30
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">GT / Oficina</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Auditório Virtual B</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Workshop: "Marco Legal da Ciência, Tecnologia e Inovação"
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Como as novas regulamentações jurídicas auxiliam e flexibilizam as parcerias entre universidades públicas e o setor privado produtivos.</p>
+            
+            
+          </div>
+        </div>
+      
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Timeline dot and vertical line -->
+          <div class="absolute left-3 top-2 w-3.5 h-3.5 bg-white border-2 border-[var(--secondary)] rounded-full z-10 transition-transform duration-300 group-hover:scale-125"></div>
+          <div class="absolute left-[20px] top-5 bottom-0 w-0.5 bg-slate-200 group-last:bg-transparent -translate-x-1/2"></div>
+
+          <div class="bg-white hover:bg-slate-50/50 border border-slate-100 hover:border-slate-200/80 rounded-2xl p-5 md:p-6 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+              <span class="font-mono text-sm font-semibold text-[var(--secondary)] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                14:00 - 16:30
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="bg-amber-50 text-amber-700 border border-amber-100 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider">Momento Cultural</span>
+                <span class="bg-slate-50 text-slate-500 border border-slate-100 px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1">📍 Canal do YouTube UNEB</span>
+              </div>
+            </div>
+
+            <h4 class="font-display font-bold text-slate-800 text-base md:text-lg hover:text-[var(--secondary)] transition-colors duration-200">
+              Sessão de Encerramento e Pitching de Patentes da UNEB
+            </h4>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed font-light">Apresentação no formato pitch de inovação rápida de 5 propostas patentárias de destaque da UNEB selecionadas pela AUI para mentores de mercado.</p>
+            
+            
+          </div>
+        </div>
+      
+      </div>
+    
+      </div>
+    </div>
+  </section>
+
+  <!-- Speakers / Palestrantes Section -->
+  
+  <section id="palestrantes" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-[var(--secondary)] uppercase tracking-widest font-display block mb-1.5">Corpo Científico</span>
+        <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
+          Palestrantes e Especialistas
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2 font-light">Lideranças acadêmicas, examinadores de patentes, investidores de agências e empreendedores referências do ramo baiano e nacional.</p>
+      </div>
+
+      <!-- Speaker Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+        
+      <div 
+        onclick="openSpeakerPopup('sp101')" role="button"
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sky-200 hover:-translate-y-1"
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?h=200&w=200&fit=crop&q=80" alt="Prof. Dr. Jailson Bittencourt de Andrade" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Prof. Dr. Jailson Bittencourt de Andrade</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">Coordenador de C&T e Inovação</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">Academia Brasileira de Ciências (ABC) / UFBA</p>
+
+        
+          <div class="mt-4 pt-3 border-t border-slate-50 text-[11px] text-slate-500 inline-flex items-center gap-1.5 font-medium group-hover:text-[var(--secondary)] transition-colors">
+            Ver Biografia 
+            <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </div>
+        
+      </div>
+    
+      <div 
+        onclick="openSpeakerPopup('sp102')" role="button"
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sky-200 hover:-translate-y-1"
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?h=200&w=200&fit=crop&q=80" alt="Dra. Luiza de Oliveira" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Dra. Luiza de Oliveira</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">Diretora de Inovação</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">FAPESB (Fundação de Amparo à Pesquisa do Estado da Bahia)</p>
+
+        
+          <div class="mt-4 pt-3 border-t border-slate-50 text-[11px] text-slate-500 inline-flex items-center gap-1.5 font-medium group-hover:text-[var(--secondary)] transition-colors">
+            Ver Biografia 
+            <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </div>
+        
+      </div>
+    
+      <div 
+        
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group "
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?h=200&w=200&fit=crop&q=80" alt="Prof.ª Msc. Clarissa Santos" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Prof.ª Msc. Clarissa Santos</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">Coordenadora de Transferência de Tecnologia</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">Agência de Inovação UNEB</p>
+
+        
+      </div>
+    
+      <div 
+        onclick="openSpeakerPopup('sp104')" role="button"
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sky-200 hover:-translate-y-1"
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?h=200&w=200&fit=crop&q=80" alt="Dr. Roberto G. Silva" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Dr. Roberto G. Silva</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">Examinador de Patentes Sênior</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">INPI - Regional Bahia</p>
+
+        
+          <div class="mt-4 pt-3 border-t border-slate-50 text-[11px] text-slate-500 inline-flex items-center gap-1.5 font-medium group-hover:text-[var(--secondary)] transition-colors">
+            Ver Biografia 
+            <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </div>
+        
+      </div>
+    
+      <div 
+        
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group "
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?h=200&w=200&fit=crop&q=80" alt="Fabrício Carvalho" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Fabrício Carvalho</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">Consultor de Inovação e Metodologias Ágeis</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">Sebrae Bahia</p>
+
+        
+      </div>
+    
+      <div 
+        
+        class="bg-white border border-slate-100/80 rounded-2xl p-6 text-center shadow-sm transition-all duration-300 relative overflow-hidden group "
+      >
+        <!-- Background decoration on hover -->
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-[var(--secondary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-[var(--secondary)] transition-colors duration-300">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?h=200&w=200&fit=crop&q=80" alt="Mariana Pedreira de Alencar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+        </div>
+
+        <h4 class="font-display font-bold text-slate-800 text-base mb-1 line-clamp-1 group-hover:text-[var(--secondary)] transition-colors duration-200">Mariana Pedreira de Alencar</h4>
+        <p class="text-xs font-semibold text-[var(--secondary)] mb-2 uppercase tracking-wider">CEO e Fundadora</p>
+        <p class="text-xs text-slate-400 line-clamp-2 leading-normal px-2">Soterotech BioSolutions / Startup Acelerada</p>
+
+        
+      </div>
+    
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Tickets / Subscriptions Section -->
+  
+  <section id="inscricao" class="py-20 bg-slate-50/20 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-[var(--secondary)] uppercase tracking-widest font-display block mb-1.5">Faça Parte</span>
+        <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
+          Adquira Seu Credenciamento
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2 font-light">Todas as modalidades de inscrição são inteiramente gratuitas e proporcionam certificação ao final, mas as vagas físicas estão sujeitas à lotação máxima do Teatro.</p>
+      </div>
+
+      <!-- Tickets Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+        
+      <div class="bg-white border border-slate-100 hover:border-slate-200 hover:shadow-lg rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 relative group overflow-hidden">
+        
+
+        <div>
+          <span class="bg-slate-50 text-slate-600 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-slate-100/60 inline-block mb-4">UNEB & Parceiras</span>
+          <h4 class="font-display font-extrabold text-slate-800 text-lg md:text-xl line-clamp-2 leading-snug">Estudantes (Graduação / Pós)</h4>
+          <p class="text-xs text-slate-400 mt-2 font-light min-h-[40px] leading-relaxed">Acesso completo às salas virtuais e palestras, com emissão de certificado de 20 horas.</p>
+          
+          <div class="my-6 border-t border-b border-slate-100/80 py-4">
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block font-display">Investimento</span>
+            <span class="text-3xl md:text-4xl font-display font-black text-slate-800 tracking-tight flex items-baseline gap-1 mt-1">
+              Gratuito <span class="text-xs text-slate-400 font-normal underline">Inscrição Gratuita</span>
+            </span>
+          </div>
+          
+          <ul class="space-y-2.5 text-xs text-slate-500 mb-8">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Submissão de Projetos Proinovação</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Acesso às salas físicas e virtuais</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Certificado Curricular Oficial de 20h</span>
+            </li>
+          </ul>
+        </div>
+
+        <a 
+          href="https://aui.uneb.br/i-encontro" 
+          target="_blank"
+          class="w-full text-center font-display font-bold py-3.5 px-6 rounded-2xl text-xs uppercase tracking-wider transition-all duration-300 bg-slate-100 hover:bg-[var(--secondary)] text-slate-700 hover:text-white"
+        >
+          Garantir Inscrição Gratuita
+        </a>
+      </div>
+    
+      <div class="bg-white border border-[var(--secondary)] ring-4 ring-[var(--secondary)]/10 shadow-xl scale-105 z-10 rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 relative group overflow-hidden">
+        
+          <div class="absolute top-0 right-0 bg-[var(--secondary)] text-white px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-bl-2xl">
+            Recomendado
+          </div>
+        
+
+        <div>
+          <span class="bg-slate-50 text-slate-600 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-slate-100/60 inline-block mb-4">Geral</span>
+          <h4 class="font-display font-extrabold text-slate-800 text-lg md:text-xl line-clamp-2 leading-snug">Professores, Pesquisadores e Profissionais</h4>
+          <p class="text-xs text-slate-400 mt-2 font-light min-h-[40px] leading-relaxed">Inscrição para docentes, pesquisadores doutores e comunidade externa interessada.</p>
+          
+          <div class="my-6 border-t border-b border-slate-100/80 py-4">
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block font-display">Investimento</span>
+            <span class="text-3xl md:text-4xl font-display font-black text-slate-800 tracking-tight flex items-baseline gap-1 mt-1">
+              Gratuito <span class="text-xs text-slate-400 font-normal underline">Inscrição Gratuita</span>
+            </span>
+          </div>
+          
+          <ul class="space-y-2.5 text-xs text-slate-500 mb-8">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Submissão de Projetos Proinovação</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Acesso às salas físicas e virtuais</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Certificado Curricular Oficial de 20h</span>
+            </li>
+          </ul>
+        </div>
+
+        <a 
+          href="https://aui.uneb.br/i-encontro" 
+          target="_blank"
+          class="w-full text-center font-display font-bold py-3.5 px-6 rounded-2xl text-xs uppercase tracking-wider transition-all duration-300 bg-[var(--secondary)] text-white hover:bg-[var(--primary)] shadow-md shadow-sky-500/10"
+        >
+          Garantir Inscrição Gratuita
+        </a>
+      </div>
+    
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Gallery Section -->
+  
+  <section id="galeria" class="py-20 bg-slate-50/20 border-t border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-[var(--secondary)] uppercase tracking-widest font-display block mb-1.5">Momentos</span>
+        <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
+          Galeria de Fotos do Evento
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2 font-light">Confira os principais registros, exposições de tecnologia, oficinas curriculares e debates de inovação das nossas edições curriculares.</p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto text-left">
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&q=80&w=800', 'Webinar de Abertura do I Encontro', 'Abertura ao vivo do evento transmitida pelas plataformas interativas da UNEB em 2021.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&q=80&w=800" 
+                alt="Webinar de Abertura do I Encontro" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Webinar de Abertura do I Encontro</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Abertura ao vivo do evento transmitida pelas plataformas interativas da UNEB em 2021.</p>
+            </div>
+          </div>
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800', 'Apresentação Virtual de Palestrante', 'Pesquisador convidado compartilhando painel sobre desenvolvimento sustentável regional.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800" 
+                alt="Apresentação Virtual de Palestrante" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Apresentação Virtual de Palestrante</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Pesquisador convidado compartilhando painel sobre desenvolvimento sustentável regional.</p>
+            </div>
+          </div>
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800', 'Colaboração e Oficinas Online', 'Participantes trabalhando remotamente em dinâmicas de redação de patentes e fomento.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" 
+                alt="Colaboração e Oficinas Online" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Colaboração e Oficinas Online</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Participantes trabalhando remotamente em dinâmicas de redação de patentes e fomento.</p>
+            </div>
+          </div>
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&q=80&w=800', 'Auditório Virtual Lotado', 'Comunidade universitária unida virtualmente nos canais institucionais para prestigiar a Ciência baiana.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&q=80&w=800" 
+                alt="Auditório Virtual Lotado" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Auditório Virtual Lotado</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Comunidade universitária unida virtualmente nos canais institucionais para prestigiar a Ciência baiana.</p>
+            </div>
+          </div>
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800', 'Foco em Novas Patentes', 'Simulação e desenvolvimento de softwares e processos industriais no laboratório online.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800" 
+                alt="Foco em Novas Patentes" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Foco em Novas Patentes</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Simulação e desenvolvimento de softwares e processos industriais no laboratório online.</p>
+            </div>
+          </div>
+        
+          <div 
+            onclick="openGalleryModal('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800', 'Cerimônia Virtual de Premiação', 'Reconhecimento dos melhores pitches e protótipos acadêmicos na mesa virtual de encerramento.')"
+            class="group cursor-pointer relative bg-white border border-slate-100 rounded-3xl p-3 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block overflow-hidden"
+          >
+            <!-- Image wrapper -->
+            <div class="relative h-56 rounded-2xl overflow-hidden bg-slate-100">
+              <img 
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800" 
+                alt="Cerimônia Virtual de Premiação" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              >
+              <!-- Zoom icon overlay -->
+              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="p-3 rounded-full bg-white text-slate-900 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                </div>
+              </div>
+            </div>
+            <!-- Metadata -->
+            <div class="p-3 text-left">
+              <h4 class="font-display font-bold text-slate-800 text-sm truncate group-hover:text-[var(--secondary)] transition-colors">Cerimônia Virtual de Premiação</h4>
+              <p class="text-[11px] text-slate-400 font-light line-clamp-2 mt-1 leading-relaxed">Reconhecimento dos melhores pitches e protótipos acadêmicos na mesa virtual de encerramento.</p>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Lightbox Modal -->
+  <div 
+    id="gallery-modal" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" 
+    onclick="closeGalleryModal()"
+  >
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-4 animate-in zoom-in-95 duration-300" onclick="event.stopPropagation()">
+      <button 
+        onclick="closeGalleryModal()" 
+        class="absolute -top-12 right-0 sm:right-4 text-white hover:text-slate-200 hover:bg-white/10 p-2 rounded-full transition-all"
+        aria-label="Fechar galeria"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      
+      <!-- Image frame -->
+      <div class="bg-white/5 border border-white/10 p-2 rounded-3xl overflow-hidden w-full max-h-[70vh] flex items-center justify-center shadow-2xl">
+        <img 
+          id="gallery-modal-img" 
+          src="" 
+          alt="" 
+          class="max-w-full max-h-[68vh] object-contain rounded-2xl"
+        >
+      </div>
+      
+      <!-- Text Description -->
+      <div class="text-center text-white bg-slate-900/90 border border-slate-800 backdrop-blur px-6 py-4 rounded-2xl max-w-xl w-full shadow-lg">
+        <h4 id="gallery-modal-title" class="font-display font-bold text-base text-white"></h4>
+        <p id="gallery-modal-caption" class="text-xs text-slate-400 mt-1.5 font-light leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Location Map / Localização Section -->
+  <section id="localizacao" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Text layout -->
+        <div class="lg:col-span-5">
+          <div class="border-l-4 border-[var(--secondary)] pl-4 mb-4">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest font-display block">Onde Nos Encontrar</span>
+            <h2 class="font-display font-black text-slate-900 text-2xl sm:text-3xl tracking-tight mt-1 leading-snug">
+              Teatro da UNEB
+            </h2>
+          </div>
+          <p class="text-sm md:text-base text-slate-600 font-light leading-relaxed mb-6">
+            O evento presencial acontece no auditório oficial do Teatro da UNEB, sediado no Campus I de Salvador, Bahia.
+          </p>
+          <div class="space-y-4 mb-8 text-xs md:text-sm text-slate-600 leading-normal">
+            <div class="flex items-start gap-3">
+              <span class="text-xl">📍</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Endereço Oficial</h4>
+                <p class="text-slate-500 font-light mt-0.5">Rua Silveira Martins, 2555 - Cabula, Salvador - BA, CEP 41150-000</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="text-xl">📞</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Contato Administrativo AUI</h4>
+                <p class="text-slate-500 font-light mt-0.5">Telefone: (+55) 71 3117-2200 | E-mail: inovacaocba@uneb.br</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="text-xl">📺</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Transmissão Virtual Adicional</h4>
+                <p class="text-slate-500 font-light mt-0.5">Para inscritos remotos, os links de transmissão ativa serão fornecidos no portal e-cooperação UNEB.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Map / Container layout -->
+        <div class="lg:col-span-7 bg-slate-50 p-2.5 rounded-3xl border border-slate-100 overflow-hidden shadow-inner h-[280px] md:h-[350px] w-full relative">
+          <div class="w-full h-full rounded-2xl bg-slate-100 border border-slate-200/60 flex flex-col items-center justify-center p-8 text-center text-slate-400">
+                <svg class="w-12 h-12 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <h4 class="font-display font-bold text-slate-700 text-sm">Transmissão Virtual Exclusiva</h4>
+                <p class="text-xs text-slate-400 max-w-xs mt-1 leading-normal font-light">Por ser um encontro síncrono 100% online, não há mapa físico. Acompanhe a transmissão e envie dúvidas em tempo real no chat oficial.</p>
+               </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners / Sponsors section -->
+  
+  <section class="py-16 bg-slate-100/50 border-t border-b border-slate-200/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-12 max-w-4xl mx-auto">
+        
+        <!-- Realização -->
+        <div>
+          <h4 class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest text-center mb-6 font-display">Realização Institucional</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+            
+    <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center justify-center min-h-[70px] shadow-sm hover:shadow-md transition-all duration-300 hover:border-slate-200">
+      <span class="text-xs text-slate-700 font-display font-extrabold text-center uppercase tracking-wider">UNEB - Universidade do Estado da Bahia</span>
+    </div>
+  
+    <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center justify-center min-h-[70px] shadow-sm hover:shadow-md transition-all duration-300 hover:border-slate-200">
+      <span class="text-xs text-slate-700 font-display font-extrabold text-center uppercase tracking-wider">Agência de Inovação UNEB (AUI)</span>
+    </div>
+  
+          </div>
+        </div>
+
+        <!-- Patrocínio -->
+        
+        <div>
+          <h4 class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest text-center mb-6 font-display">Patrocínio e Fomento</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+            
+    <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center justify-center min-h-[70px] shadow-sm hover:shadow-md transition-all duration-300 hover:border-slate-200">
+      <span class="text-xs text-slate-700 font-display font-extrabold text-center uppercase tracking-wider">FAPESB - Fundação de Amparo à Pesquisa do Estado da Bahia</span>
+    </div>
+  
+    <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center justify-center min-h-[70px] shadow-sm hover:shadow-md transition-all duration-300 hover:border-slate-200">
+      <span class="text-xs text-slate-700 font-display font-extrabold text-center uppercase tracking-wider">SECTI - Secretaria de Ciência, Tecnologia e Inovação da Bahia</span>
+    </div>
+  
+          </div>
+        </div>
+        
+
+        <!-- Apoio -->
+        
+        <div>
+          <h4 class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest text-center mb-6 font-display">Apoio Estratégico</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+            
+    <div class="bg-white border border-slate-100 rounded-2xl p-4 flex items-center justify-center min-h-[70px] shadow-sm hover:shadow-md transition-all duration-300 hover:border-slate-200">
+      <span class="text-xs text-slate-700 font-display font-extrabold text-center uppercase tracking-wider">SEBRAE Bahia</span>
+    </div>
+  
+          </div>
+        </div>
+        
+
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Footer block -->
+  <footer class="bg-zinc-950 text-white/90 pt-16 pb-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+        <!-- Brand Description -->
+        <div class="md:col-span-5 text-left">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] flex items-center justify-center">
+              <span class="text-white font-display font-black text-lg">I</span>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-white tracking-tight block text-sm leading-none">Iº Encontro Baiano</span>
+              <span class="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider block mt-1">C&T e Inovação</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 font-light leading-relaxed max-w-sm mt-1">
+            Fórum baiano unificado e sênior liderado pela Agência de Inovação UNEB (AUI) para fomento em propriedade intelectual, licenciamento tecnológico, cooperação científica e negócios de impacto baiano.
+          </p>
+        </div>
+
+        <!-- Links col -->
+        <div class="md:col-span-3 text-left">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Menu de Navegação</h4>
+          <ul class="space-y-2 text-xs text-zinc-400 font-light">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre</a></li>
+            <li><a href="#programacao" class="hover:text-white transition-colors">Programação</a></li>
+            <li><a href="#palestrantes" class="hover:text-white transition-colors">Palestrantes</a></li>
+            <li><a href="#galeria" class="hover:text-white transition-colors">Galeria</a></li>
+            <li><a href="#inscricao" class="hover:text-white transition-colors">Inscrições</a></li>
+          </ul>
+        </div>
+
+        <!-- Channels col -->
+        <div class="md:col-span-4 text-left">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 font-display">Agência de Inovação UNEB</h4>
+          <p class="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+            A Agência de Inovação (AUI) atua de forma permanente na gestão da propriedade intelectual, patentes e aceleração de soluções nos campi.
+          </p>
+          <a href="https://aui.uneb.br" target="_blank" class="text-xs text-[var(--secondary)] font-semibold hover:underline inline-flex items-center gap-1">
+            Visitar portal da AUI 
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-center sm:text-left text-[11px] text-zinc-500 font-light">
+        <p>© 2026 Agência de Inovação UNEB (AUI). Todos os direitos reservados.</p>
+        <p class="font-mono">Desenvolvido para WordPress HTML Personalizado</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Speaker Modals (Biographies) container -->
+  
+      <div id="speaker-modal-sp101" class="speaker-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeSpeakerPopup('sp101')">
+        <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+          <button onclick="closeSpeakerPopup('sp101')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-1.5 rounded-full transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+          
+          <div class="flex items-start gap-5">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden flex-shrink-0 border border-slate-100">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?h=200&w=200&fit=crop&q=80" alt="Prof. Dr. Jailson Bittencourt de Andrade" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-[var(--secondary)] uppercase tracking-widest">Coordenador de C&T e Inovação</span>
+              <h3 class="font-display font-extrabold text-slate-800 text-lg md:text-xl mt-0.5">Prof. Dr. Jailson Bittencourt de Andrade</h3>
+              <p class="text-xs text-slate-400 mt-1 font-medium">Academia Brasileira de Ciências (ABC) / UFBA</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 border-t border-slate-100 pt-5">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 font-display">Sobre o Palestrante</h4>
+            <p class="text-sm text-slate-600 font-light leading-relaxed">Renomado pesquisador brasileiro na área de engenharia química e química analítica ambiental, com forte atuação na coordenação de políticas públicas em C&T.</p>
+          </div>
+        </div>
+      </div>
+    
+      <div id="speaker-modal-sp102" class="speaker-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeSpeakerPopup('sp102')">
+        <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+          <button onclick="closeSpeakerPopup('sp102')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-1.5 rounded-full transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+          
+          <div class="flex items-start gap-5">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden flex-shrink-0 border border-slate-100">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?h=200&w=200&fit=crop&q=80" alt="Dra. Luiza de Oliveira" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-[var(--secondary)] uppercase tracking-widest">Diretora de Inovação</span>
+              <h3 class="font-display font-extrabold text-slate-800 text-lg md:text-xl mt-0.5">Dra. Luiza de Oliveira</h3>
+              <p class="text-xs text-slate-400 mt-1 font-medium">FAPESB (Fundação de Amparo à Pesquisa do Estado da Bahia)</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 border-t border-slate-100 pt-5">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 font-display">Sobre o Palestrante</h4>
+            <p class="text-sm text-slate-600 font-light leading-relaxed">Especialista em gestão de recursos voltados para pesquisa aplicada e aceleração de ecossistemas locais de fomento tecnológico na Bahia.</p>
+          </div>
+        </div>
+      </div>
+    
+      <div id="speaker-modal-sp104" class="speaker-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeSpeakerPopup('sp104')">
+        <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+          <button onclick="closeSpeakerPopup('sp104')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-1.5 rounded-full transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+          
+          <div class="flex items-start gap-5">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden flex-shrink-0 border border-slate-100">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?h=200&w=200&fit=crop&q=80" alt="Dr. Roberto G. Silva" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-[var(--secondary)] uppercase tracking-widest">Examinador de Patentes Sênior</span>
+              <h3 class="font-display font-extrabold text-slate-800 text-lg md:text-xl mt-0.5">Dr. Roberto G. Silva</h3>
+              <p class="text-xs text-slate-400 mt-1 font-medium">INPI - Regional Bahia</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 border-t border-slate-100 pt-5">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 font-display">Sobre o Palestrante</h4>
+            <p class="text-sm text-slate-600 font-light leading-relaxed">Engenheiro mecânico especializado no exame de pedidos de privilégios de invenção e modelos de utilidade na área tecnológica.</p>
+          </div>
+        </div>
+      </div>
+    
+
+  <!-- Javascript functions for interactivity inside the pasted WordPress code -->
+  <script>
+    // Header shadow change on scroll
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('nav-header');
+      if (window.scrollY > 30) {
+        header.classList.remove('bg-white/70');
+        header.classList.add('bg-white', 'shadow-md', 'shadow-slate-100/40', 'border-slate-100');
+      } else {
+        header.classList.add('bg-white/70');
+        header.classList.remove('bg-white', 'shadow-md', 'shadow-slate-100/40', 'border-slate-100');
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconBars = document.getElementById('menu-icon-bars');
+      const iconClose = document.getElementById('menu-icon-close');
+      
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        iconBars.classList.replace('block', 'hidden');
+        iconClose.classList.replace('hidden', 'block');
+      } else {
+        menu.classList.add('hidden');
+        iconBars.classList.replace('hidden', 'block');
+        iconClose.classList.replace('block', 'hidden');
+      }
+    }
+
+    // Interactive Programming switcher
+    function switchDay(dayIndex) {
+      // Hide all contents
+      const contents = document.querySelectorAll('.day-content');
+      contents.forEach(el => el.classList.add('hidden'));
+      
+      // Deactivate all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(el => {
+        el.classList.remove('bg-[var(--secondary)]', 'text-white', 'shadow-lg', 'shadow-sky-500/10');
+        el.classList.add('bg-white', 'text-slate-600', 'border-slate-100');
+      });
+
+      // Show specific day content
+      const targetContent = document.getElementById('day-content-' + dayIndex);
+      if (targetContent) {
+        targetContent.classList.remove('hidden');
+      }
+
+      // Activate specific day button
+      const targetBtn = document.getElementById('tab-btn-' + dayIndex);
+      if (targetBtn) {
+        targetBtn.classList.remove('bg-white', 'text-slate-600', 'border-slate-100');
+        targetBtn.classList.add('bg-[var(--secondary)]', 'text-white', 'shadow-lg', 'shadow-sky-500/10');
+      }
+    }
+
+    // Modal control for speaker biographies
+    function openSpeakerPopup(id) {
+      const modal = document.getElementById('speaker-modal-' + id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        // Smooth fade-in
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+          modal.querySelector('.transform').classList.remove('scale-95');
+          modal.querySelector('.transform').classList.add('scale-100');
+        }, 10);
+      }
+    }
+
+    function closeSpeakerPopup(id) {
+      const modal = document.getElementById('speaker-modal-' + id);
+      if (modal) {
+        modal.classList.add('opacity-0');
+        modal.querySelector('.transform').classList.add('scale-95');
+        modal.querySelector('.transform').classList.remove('scale-100');
+        // Smooth hide
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Modal controls for image gallery lightbox
+    function openGalleryModal(url, title, caption) {
+      const modal = document.getElementById('gallery-modal');
+      const img = document.getElementById('gallery-modal-img');
+      const titleEl = document.getElementById('gallery-modal-title');
+      const captionEl = document.getElementById('gallery-modal-caption');
+
+      if (modal && img) {
+        img.src = url;
+        img.alt = title;
+        if (titleEl) titleEl.innerText = title;
+        if (captionEl) captionEl.innerText = caption || '';
+
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+        }, 10);
+      }
+    }
+
+    function closeGalleryModal() {
+      const modal = document.getElementById('gallery-modal');
+      if (modal) {
+        modal.classList.add('opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Close Modals on ESC click
+    window.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const activeModals = document.querySelectorAll('.speaker-modal:not(.hidden)');
+        activeModals.forEach(el => {
+          const id = el.id.replace('speaker-modal-', '');
+          closeSpeakerPopup(id);
+        });
+        closeGalleryModal();
+      }
+    });
+
+    // Countdown Timer compute mechanism (Safely handling mock/past/future inputs)
+    (function() {
+      const targetStr = '2021-11-10T14:00:00';
+      if (!targetStr) return;
+      
+      const targetDate = new Date(targetStr).getTime();
+      
+      function updateTimer() {
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        const dEl = document.getElementById('countdown-days');
+        const hEl = document.getElementById('countdown-hours');
+        const mEl = document.getElementById('countdown-minutes');
+        const sEl = document.getElementById('countdown-seconds');
+
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        if (difference < 0) {
+          // If date has passed, let's keep timer visual at 00 or treat as sychronous active loops
+          dEl.innerText = '00';
+          hEl.innerText = '00';
+          mEl.innerText = '00';
+          sEl.innerText = '00';
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        dEl.innerText = String(days).padStart(2, '0');
+        hEl.innerText = String(hours).padStart(2, '0');
+        mEl.innerText = String(minutes).padStart(2, '0');
+        sEl.innerText = String(seconds).padStart(2, '0');
+      }
+
+      // Start tick recursive
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
+</body>
+</html>
